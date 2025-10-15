@@ -1,0 +1,31 @@
+{
+    "name": "GuardLY",
+    "description": "GuardLY is a Chrome Extension that scans webpages for personal data exposure and provides privacy insights.",
+    "version": "1.0",
+    "manifest_version": 3,
+    "permissions": [
+        "scripting",
+        "activeTab",
+        "tabs"
+    ],
+    "host_permissions": [
+        "<all_urls>",
+        "https://*.linkedin.com/*"
+    ],
+    "content_scripts": [
+        {
+            "matches": ["https://*.linkedin.com/*"],
+            "js": ["linkedin_privacy.js"],
+            "run_at": "document_idle"
+        }
+    ],
+    "action": {
+        "default_popup": "popup.html"
+    },
+    "icons": {
+       "16": "/images/icon-16.png",
+       "32": "/images/icon-32.png",
+       "64": "/images/icon-64.png",
+       "128": "/images/icon-128.png"
+    }
+}
