@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>GuardLY</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <div class="container center">
+        <div id="select" class="select center">
+            <a id="email">Email</a>
+            <a id="phone">Phone</a>
+            <a id="location">Location</a>
+        </div>
+
+        <div class="mid center">
+            <p style="font-weight: bold;">
+                Found :
+                <span id="counter" class="counter"></span>
+            </p>
+        </div>
+
+        <div class="buttons center">
+            <button id="download-txt-button" class="btn center" disabled>
+                Download (txt)
+            </button>
+            <button id="view-button" class="btn center">
+                View
+            </button>
+            <button id="download-csv-button" class="btn center" disabled>
+                Download (csv)
+            </button>
+        </div>
+
+        <div class="buttons center">
+            <button id="mask-data-button" class="btn center">
+                Mask Data
+            </button>
+            <button id="risk-report-button" class="btn center">
+                Risk Report
+            </button>
+        </div>
+
+        <!-- LinkedIn specific features -->
+        <div id="linkedin-features" class="linkedin-section" style="display: none;">
+            <h3>LinkedIn Privacy Analysis</h3>
+            <div class="buttons center">
+                <button id="analyze-profile-button" class="btn linkedin-btn center">
+                    Analyze Profile
+                </button>
+                <button id="check-content-button" class="btn linkedin-btn center">
+                    Check Content
+                </button>
+            </div>
+            <div id="linkedin-report" class="linkedin-report">
+                <!-- Report content will be inserted here -->
+            </div>
+        </div>
+
+        <button id="check-score-button" class="btn center">
+            Check Score
+        </button>
+
+        <div id="view">
+            <p id="view-location">
+            </p>
+        </div>
+
+        <div id="risk-report" class="risk-report">
+            <h3>Risk Analysis Report</h3>
+            <div id="risk-indicators"></div>
+            <div id="risk-details"></div>
+        </div>
+    </div>
+
+    <script type="module" src="background.js"></script>
+    <script type="module" src="linkedin_privacy.js"></script>
+</body>
+
+</html>
