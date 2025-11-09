@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GuardLY Test Page</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; line-height: 1.6; }
+        .test-section { margin: 20px 0; padding: 15px; border: 1px solid #ccc; border-radius: 5px; }
+        .highlight { background-color: yellow; }
+    </style>
+</head>
+<body>
+    <h1>GuardLY Detection Test Page</h1>
+    <p>This page contains various types of personal information to test the GuardLY extension detection capabilities.</p>
+
+    <div class="test-section">
+        <h2>Names</h2>
+        <p><strong>Full Name:</strong> Robert T. Johnson</p>
+        <p><strong>Another Name:</strong> Sarah Elizabeth Smith</p>
+        <p><strong>Initials:</strong> J. D. Smith</p>
+        <p><strong>Mother's maiden name:</strong> Cabe</p>
+    </div>
+
+    <div class="test-section">
+        <h2>Contact Information</h2>
+        <p><strong>Email:</strong> robert.johnson@example.com</p>
+        <p><strong>Phone:</strong> (555) 123-4567</p>
+        <p><strong>International Phone:</strong> +1-555-987-6543</p>
+    </div>
+
+    <div class="test-section">
+        <h2>Address Information</h2>
+        <p><strong>Address:</strong> 3235 Main Street, New York, NY 10001</p>
+        <p><strong>City:</strong> New York City</p>
+        <p><strong>State:</strong> New York</p>
+        <p><strong>Country:</strong> United States</p>
+        <p><strong>ZIP Code:</strong> 10001</p>
+    </div>
+
+    <div class="test-section">
+        <h2>Sensitive Information</h2>
+        <p><strong>SSN:</strong> 128-09-XXXX</p>
+        <p><strong>Full SSN:</strong> 123-45-6789</p>
+        <p><strong>Credit Card:</strong> 4532-1234-5678-9012</p>
+        <p><strong>Date of Birth:</strong> 12/25/1985</p>
+        <p><strong>Geo Coordinates:</strong> 40.812713, -73.992348</p>
+    </div>
+
+    <div class="test-section">
+        <h2>Instructions</h2>
+        <ol>
+            <li>Load the GuardLY extension</li>
+            <li>Open this page</li>
+            <li>Click the GuardLY icon in your browser toolbar</li>
+            <li>Check if the extension detects the personal information above</li>
+            <li>Try the "Scan Now" button if automatic detection doesn't work</li>
+            <li>Check the browser console (F12) for debug messages</li>
+        </ol>
+    </div>
+
+    <script>
+        console.log('Test page loaded - ready for GuardLY testing');
+    </script>
+</body>
+</html>

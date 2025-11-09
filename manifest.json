@@ -1,0 +1,44 @@
+{
+    "manifest_version": 3,
+    "name": "GuardLY - Advanced Privacy Protection",
+    "version": "2.0.0",
+    "description": "AI-powered privacy protection with NLP detection and real-time monitoring.",
+    "permissions": [
+      "scripting",
+      "activeTab",
+      "storage",
+      "notifications",
+      "tabs",
+      "background"
+    ],
+    "host_permissions": [
+      "<all_urls>"
+    ],
+    "action": {
+      "default_popup": "popup/popup.html",
+      "default_icon": "assets/icon/icon.png",
+      "default_title": "GuardLY Privacy Protection"
+    },
+    "background": {
+      "service_worker": "background.js"
+    },
+    "content_scripts": [
+      {
+        "matches": ["<all_urls>"],
+        "js": ["content.js"],
+        "run_at": "document_end"
+      }
+    ],
+    "web_accessible_resources": [
+      {
+        "resources": ["assets/*"],
+        "matches": ["<all_urls>"]
+      }
+    ],
+    "icons": {
+      "16": "assets/icon/icon.png",
+      "48": "assets/icon/icon.png",
+      "128": "assets/icon/icon.png"
+    }
+  }
+  

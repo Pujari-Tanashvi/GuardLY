@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GuardLY Detection Test Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .test-section h3 {
+            margin-top: 0;
+            color: #333;
+        }
+        .expected {
+            background-color: #e8f5e8;
+            padding: 10px;
+            margin: 10px 0;
+            border-left: 4px solid #4caf50;
+        }
+        .not-expected {
+            background-color: #fff3cd;
+            padding: 10px;
+            margin: 10px 0;
+            border-left: 4px solid #ffc107;
+        }
+    </style>
+</head>
+<body>
+    <h1>GuardLY Detection Test Page</h1>
+    <p>This page contains various types of personal information to test the improved detection algorithms.</p>
+
+    <div class="test-section">
+        <h3>Name Detection Tests</h3>
+        
+        <div class="expected">
+            <strong>Should be detected:</strong><br>
+            Dr. John Smith is a renowned physician.<br>
+            Mary Johnson, PhD, works at the university.<br>
+            "Robert Wilson" is the author of this book.<br>
+            Prof. Sarah Davis Jr. teaches mathematics.<br>
+            Contact: Michael Brown at michael@example.com
+        </div>
+
+        <div class="not-expected">
+            <strong>Should NOT be detected:</strong><br>
+            New York City is a great place to visit.<br>
+            Los Angeles has many attractions.<br>
+            San Francisco is known for its hills.<br>
+            Thank You for your message.<br>
+            Best Regards, The Team
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h3>Location Detection Tests</h3>
+        
+        <div class="expected">
+            <strong>Should be detected:</strong><br>
+            Located in Chicago City, Illinois.<br>
+            Based in the Downtown District.<br>
+            Serving the Midtown Area.<br>
+            Near Central Park Garden.<br>
+            At the Main Street Station.
+        </div>
+
+        <div class="not-expected">
+            <strong>Should NOT be detected:</strong><br>
+            Page City contains important information.<br>
+            Chapter City discusses the topic.<br>
+            File City stores the data.<br>
+            Database City manages records.<br>
+            System City processes requests.
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h3>Address Detection Tests</h3>
+        
+        <div class="expected">
+            <strong>Should be detected:</strong><br>
+            Visit us at 123 Main Street, New York.<br>
+            Our office is at 456 Oak Avenue, Suite 100.<br>
+            Located at 789 Pine Road, Building A.<br>
+            Address: 321 Elm Boulevard, Floor 2.<br>
+            Find us at 654 Maple Drive, Unit 5.
+        </div>
+
+        <div class="not-expected">
+            <strong>Should NOT be detected:</strong><br>
+            Example address: 123 Sample Street.<br>
+            Template address: 456 Test Avenue.<br>
+            Placeholder address: 789 Demo Road.<br>
+            Sample address: 321 Example Boulevard.<br>
+            Test address: 654 Template Drive.
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h3>Contact Information Tests</h3>
+        
+        <div class="expected">
+            <strong>Should be detected:</strong><br>
+            Email: john.doe@company.com<br>
+            Phone: (555) 123-4567<br>
+            Mobile: +1-555-987-6543<br>
+            Contact: jane.smith@example.org<br>
+            Call us at 555-555-5555
+        </div>
+
+        <div class="not-expected">
+            <strong>Should NOT be detected:</strong><br>
+            Example email: test@example.com<br>
+            Sample phone: 123-456-7890<br>
+            Template email: demo@demo.com<br>
+            Placeholder phone: 000-000-0000<br>
+            Test email: sample@sample.com
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h3>Complex Context Tests</h3>
+        
+        <div class="expected">
+            <strong>Should be detected:</strong><br>
+            Dr. Emily Chen, a cardiologist at General Hospital, can be reached at emily.chen@hospital.com or (555) 234-5678. She lives at 789 Health Street, Medical District, and her office is located in the Downtown Area near Central Park.
+        </div>
+
+        <div class="not-expected">
+            <strong>Should NOT be detected:</strong><br>
+            The New York City page contains information about the Los Angeles City chapter. The San Francisco City section discusses the Chicago City topic. Thank You for reading the Best Regards message from the Good Morning team.
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h3>Edge Cases</h3>
+        
+        <div class="expected">
+            <strong>Should be detected:</strong><br>
+            O'Connor, Patrick (pat.oconnor@email.com)<br>
+            Jean-Pierre Dubois, PhD<br>
+            María González-Rodríguez<br>
+            Dr. Al-Hassan, Ahmed<br>
+            Prof. O'Malley, Sean Jr.
+        </div>
+
+        <div class="not-expected">
+            <strong>Should NOT be detected:</strong><br>
+            The And Or But For Nor Yet So words<br>
+            A B C D E F G H I J K L M N O P Q R S T U V W X Y Z<br>
+            Page 1 Chapter 2 Section 3 Part 4<br>
+            File Name Database Name Table Name<br>
+            User Name Account Name Profile Name
+        </div>
+    </div>
+
+    <script>
+        // Test the detection
+        console.log('Test page loaded. Use GuardLY extension to scan this page.');
+        
+        // Add some dynamic content to test mutation observer
+        setTimeout(() => {
+            const dynamicSection = document.createElement('div');
+            dynamicSection.className = 'test-section';
+            dynamicSection.innerHTML = `
+                <h3>Dynamic Content Test</h3>
+                <div class="expected">
+                    <strong>Dynamically added:</strong><br>
+                    Dr. Dynamic User can be reached at dynamic@test.com<br>
+                    Located at 999 Dynamic Street, Test City.
+                </div>
+            `;
+            document.body.appendChild(dynamicSection);
+        }, 2000);
+    </script>
+</body>
+</html>

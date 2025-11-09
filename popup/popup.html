@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>GuardLY</title>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="header">
+    <div class="shield-icon">🛡️</div>
+    <div class="extension-label">Chrome Extension</div>
+  </div>
+  
+  <div class="privacy-score">
+    <div class="score-container">
+      <div class="score-number" id="score">65%</div>
+      <div class="privacy-emoji" id="privacyEmoji">😊</div>
+    </div>
+    <div class="score-label">Your Privacy Score</div>
+    <div class="warning-lights" id="warningLights"></div>
+    <div class="falling-drops" id="fallingDrops"></div>
+  </div>
+  
+  <div class="detected-info" id="detectedInfo">
+    <h3>Detected Information</h3>
+    <div class="info-grid">
+      <div class="info-category">
+        <span class="category-label">Names:</span>
+        <span class="category-count" id="nameCount">0</span>
+      </div>
+      <div class="info-category">
+        <span class="category-label">Emails:</span>
+        <span class="category-count" id="emailCount">0</span>
+      </div>
+      <div class="info-category">
+        <span class="category-label">Phones:</span>
+        <span class="category-count" id="phoneCount">0</span>
+      </div>
+      <div class="info-category">
+        <span class="category-label">Locations:</span>
+        <span class="category-count" id="locationCount">0</span>
+      </div>
+    </div>
+    <div class="details-toggle" id="detailsToggle">Show Details</div>
+    <div class="details-content" id="detailsContent" style="display: none;">
+      <div class="detail-section" id="nameDetails"></div>
+      <div class="detail-section" id="emailDetails"></div>
+      <div class="detail-section" id="phoneDetails"></div>
+      <div class="detail-section" id="locationDetails"></div>
+    </div>
+  </div>
+  
+  <div class="suggestions">
+    <h3>Suggestions</h3>
+    <ul id="suggestionsList">
+      <li>Mask your email to avoid spam</li>
+      <li>Do not share exact location publicly</li>
+      <li>Use initials instead of full name</li>
+    </ul>
+  </div>
+  
+  <div class="action-buttons">
+    <div class="button-row">
+      <button class="btn highlight" id="highlight">👁️ Highlight</button>
+      <button class="btn redact" id="redact">⚡ Redact</button>
+    </div>
+    <div class="button-row">
+      <button class="btn mask" id="mask">🔒 Mask</button>
+      <button class="btn unmask" id="unmask">🔓 Unmask</button>
+    </div>
+    <div class="button-row">
+      <button class="btn scan" id="scan">🔍 Scan Now</button>
+      <button class="btn export" id="export">📄 Export</button>
+    </div>
+  </div>
+  
+  <div class="footer">GuardLY Web Dashboard</div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>
